@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Cancer Risk Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Melanoma Risk Calculator</h1>
+            <p>Based on validated scientific research (NCI MRAT Model)</p>
+        </header>
+
+        <form id="riskForm">
+            <!-- Step 1: Demographics -->
+            <div class="step active" id="step1">
+                <h2>Demographics</h2>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="options">
+                        <label class="radio-card">
+                            <input type="radio" name="gender" value="Male" required>
+                            <span>Male</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="gender" value="Female">
+                            <span>Female</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="20" max="70" placeholder="20-70" required>
+                    <small>Model valid for ages 20-70</small>
+                </div>
+                <!-- TODO: Region map/dropdown if needed, for now simplified -->
+                <div class="form-group">
+                    <label for="region">Region (US)</label>
+                    <select id="region" name="region" required>
+                        <option value="">Select Region</option>
+                        <option value="North">Northern US</option>
+                        <option value="Central">Central US</option>
+                        <option value="South">Southern US</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-next" onclick="nextStep(2)">Next</button>
+            </div>
+
+            <!-- Step 2: Physical Traits -->
+            <div class="step" id="step2">
+                <h2>Physical Traits</h2>
+                <div class="form-group">
+                    <label>Complexion</label>
+                    <select name="complexion" required>
+                        <option value="">Select Complexion</option>
+                        <option value="Light">Light (Burns easily)</option>
+                        <option value="Medium">Medium (Tans)</option>
+                        <option value="Dark">Dark</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Freckling (Back/Shoulders)</label>
+                    <select name="freckling" required>
+                        <option value="Absent">Absent</option>
+                        <option value="Mild">Mild</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="Severe">Severe</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="prevStep(1)">Back</button>
+                    <button type="button" class="btn-next" onclick="nextStep(3)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: History & Exam -->
+            <div class="step" id="step3">
+                <h2>History & Exam</h2>
+                <div class="form-group">
+                    <label>Severe Blistering Sunburns</label>
+                    <select name="sunburn" required>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Small Moles (<5mm)< /label>
+                            <select name="smallMoles" required>
+                                <option value="0">None</option>
+                                <option value="1-9">Few (1-9)</option>
+                                <option value="10+">Many (10+)</option>
+                            </select>
+                </div>
+                <div class="form-group">
+                    <label>Large Moles (>5mm)</label>
+                    <select name="largeMoles" required>
+                        <option value="0">None</option>
+                        <option value="1">One</option>
+                        <option value="2+">Two or more</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="prevStep(2)">Back</button>
+                    <button type="submit" class="btn-submit">Calculate Risk</button>
+                </div>
+            </div>
+        </form>
+
+        <div id="result" class="hidden">
+            <h2>Your Risk Estimation</h2>
+            <div class="result-card">
+                <div class="risk-value">
+                    <span class="label">5-Year Risk:</span>
+                    <span id="risk5Result" class="value">--%</span>
+                </div>
+                <div class="risk-value">
+                    <span class="label">Lifetime Risk:</span>
+                    <span id="riskLifeResult" class="value">--%</span>
+                </div>
+                <p class="disclaimer">Average risk for your demographic: <span id="avgRisk">--%</span></p>
+            </div>
+            <button onclick="location.reload()" class="btn-reset">Start Over</button>
+            <p class="medical-disclaimer"><strong>Disclaimer:</strong> This tool is a statistical estimator, not a
+                diagnosis. Consult a dermatologist for medical advice.</p>
+        </div>
+    </div>
+    <script src="risk_model.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
